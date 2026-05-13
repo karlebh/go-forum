@@ -15,6 +15,9 @@ func main() {
 	}
 
 	config.ConnectDB()
+
+	// database.RunMigrations(os.Getenv("DB_URL"))
+
 	router := gin.Default()
 
 	router.GET("/health", func(c *gin.Context) {

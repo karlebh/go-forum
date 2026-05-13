@@ -8,4 +8,6 @@ type Category struct {
 	Description string
 	CreateAt    time.Time
 	UpdatedAt   time.Time
+
+	Posts []Post
 }

@@ -4,7 +4,6 @@ import (
 	"log"
 	"os"
 
-	"github.com/calebakeju/myapp/internal/models"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
@@ -23,18 +22,6 @@ func ConnectDB() {
 	DB = db
 
 	log.Print("Databse connected")
-
-	err = DB.AutoMigrate(
-		&models.User{},
-		&models.Category{},
-		&models.Thread{},
-		&models.Post{},
-	)
-
-	if err != nil {
-		log.Fatal("Migration unsuccessful")
-	}
-
 	log.Print("Migeration successful")
 
 }
