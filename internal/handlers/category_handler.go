@@ -38,7 +38,7 @@ func CreateCategory(c *gin.Context) {
 
 	var existing models.Category
 
-	if err := config.DB.Where("LOWER(name) = LOWER(?)", input.Name).First(&existing).Error; err != nil {
+	if err := config.DB.Where("LOWER(name) = LOWER(?)", input.Name).First(&existing).Error; err == nil {
 		c.JSON(http.StatusConflict, gin.H{"error": "category with this name already exists"})
 		return
 	}
@@ -76,11 +76,13 @@ func ShowSingleCategory(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"category": category})
 }
 
+type UpdateCategoryInput struct {
+	Name        *string `json:"name" binding:"omitempty,min=3,max=100"`
+	Description *string `json:"description" binding:"omitempty,min=5,max=500"`
+}
+
 func UpdateCategory(c *gin.Context) {
-	var input struct {
-		Name        *string `json:"name" binding:"omitempty,min=3,max=100"`
-		Description *string `json:"description" binding:"omitempty,min=5,max=500"`
-	}
+	var input UpdateCategoryInput
 
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
